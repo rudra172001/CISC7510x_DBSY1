@@ -17,6 +17,8 @@ As a `simple' review of SQL, do `Sample Questions' at the end of: [**sql2.pdf**]
 
 > **Sample Questions from [sql2.pdf](https://theparticle.com/cs/bc/dbsys/sql2.pdf)**
 
+································································
+
 **Question 1. Find 'John Doe's Manager's Name.**
 
 ```sql
