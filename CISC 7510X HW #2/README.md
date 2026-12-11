@@ -1,6 +1,19 @@
-# CISC 7510X HW #2
+CISC 7510 HW# 2 (due by 4th class;): Install PostgreSQL
 
-## Questions from sql2.pdf
+As a `simple' review of SQL, do `Sample Questions' at the end of: [**sql2.pdf**](https://theparticle.com/cs/bc/dbsys/sql2.pdf); For the same database, also answer the following questions:
+
+1. Find the company with most employees.
+2. Find employees who make more than the average salary within their company.
+3. Find employees who make more than the median salary within their company.
+4. Find employees whose salary is an outlier (above 2 standard deviations) within their comapny.
+5. Find employees whose salary is an outlier (above 95th percentile) within their comapny.
+6. Find the company with the highest number of outlying salaries (your choice which outlier to use).
+7. Find the company with most non-managing employees.
+8. Find the company with highest average difference between manager salary and non-manager employee salary.
+9. Assume that each non-managing employee genererates around 2x their salary in revenue. Managing employees don't directly contribute to revenue. Estimate revenue and ``profit'' for each company (assume profit = revenue - all_salaries).
+10. Calculate salary skew for profitable (profit > 0) companies from question 9.
+
+---
 
 **Q1. Find 'John Doe's Manager's Name.**
 
@@ -42,11 +55,8 @@ SELECT COUNT(*) AS number_of_employees
 FROM employee e
 ```
 
----
 
-## Homework Questions#2
-
-**Q1. Find the company with most employees.**
+**Q6. Find the company with most employees.**
 
 ```sql
 SELECT company_name,
@@ -57,7 +67,7 @@ ORDER BY employee_count DESC
 LIMIT 1;
 ```
 
-**Q2. Find employees who make more than the average salary within their company.**
+**Q7. Find employees who make more than the average salary within their company.**
 
 ```sql
 SELECT w.employee_name,
@@ -71,7 +81,7 @@ WHERE w.salary > (
 );
 ```
 
-**Q3. Find employees who make more than the median salary within their company.**
+**Q8. Find employees who make more than the median salary within their company.**
 
 ```sql
 SELECT w.employee_name,
@@ -86,7 +96,7 @@ WHERE w.salary > (
 );
 ```
 
-**Q4. Find employees whose salary is an outlier (above 2 standard deviations) within their company.**
+**Q9. Find employees whose salary is an outlier (above 2 standard deviations) within their company.**
 
 ```sql
 SELECT w.employee_name,
@@ -100,7 +110,7 @@ WHERE w.salary > (
 );
 ```
 
-**Q5. Find employees whose salary is an outlier (above 95th percentile) within their company.**
+**Q10. Find employees whose salary is an outlier (above 95th percentile) within their company.**
 
 ```sql
 SELECT w.employee_name,
@@ -115,7 +125,7 @@ WHERE w.salary > (
 );
 ```
 
-**Q6. Find the company with the highest number of outlying salaries.**
+**Q11. Find the company with the highest number of outlying salaries.**
 
 Outlier definition used: salary above 2 standard deviations within the company.
 
@@ -139,7 +149,7 @@ ORDER BY outlier_count DESC
 LIMIT 1;
 ```
 
-**Q7. Find the company with most non-managing employees.**
+**Q12. Find the company with most non-managing employees.**
 
 ```sql
 SELECT w.company_name,
@@ -155,7 +165,7 @@ ORDER BY non_manager_count DESC
 LIMIT 1;
 ```
 
-**Q8. Find the company with highest average difference between manager salary and non-manager employee salary.**
+**Q13. Find the company with highest average difference between manager salary and non-manager employee salary.**
 
 ```sql
 WITH classified AS (
@@ -181,7 +191,7 @@ ORDER BY average_salary_difference DESC
 LIMIT 1;
 ```
 
-**Q9. Estimate revenue and profit for each company.**
+**Q14. Estimate revenue and profit for each company.**
 
 Assumption: each non-managing employee generates about 2x their salary in revenue. Managing employees do not directly contribute to revenue. Profit = revenue - all_salaries.
 
@@ -216,7 +226,7 @@ GROUP BY company_name
 ORDER BY company_name;
 ```
 
-**Q10. Calculate salary skew for profitable companies from Question 9.**
+**Q15. Calculate salary skew for profitable companies from Question 9.**
 
 Interpretation used: salary skew = population third standardized moment.
 
@@ -264,20 +274,3 @@ GROUP BY w.company_name,
          cs.salary_stddev
 ORDER BY w.company_name;
 ```
-
----
-
-CISC 7510 HW# 2 (due by 4th class;): Install PostgreSQL
-
-As a `simple' review of SQL, do `Sample Questions' at the end of: [**sql2.pdf**](https://theparticle.com/cs/bc/dbsys/sql2.pdf); For the same database, also answer the following questions:
-
-1. Find the company with most employees.
-2. Find employees who make more than the average salary within their company.
-3. Find employees who make more than the median salary within their company.
-4. Find employees whose salary is an outlier (above 2 standard deviations) within their comapny.
-5. Find employees whose salary is an outlier (above 95th percentile) within their comapny.
-6. Find the company with the highest number of outlying salaries (your choice which outlier to use).
-7. Find the company with most non-managing employees.
-8. Find the company with highest average difference between manager salary and non-manager employee salary.
-9. Assume that each non-managing employee genererates around 2x their salary in revenue. Managing employees don't directly contribute to revenue. Estimate revenue and ``profit'' for each company (assume profit = revenue - all_salaries).
-10. Calculate salary skew for profitable (profit > 0) companies from question 9.
