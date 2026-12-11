@@ -55,6 +55,9 @@ SELECT COUNT(*) AS number_of_employees
 FROM employee e
 ```
 
+---
+
+**Homework Questions#2**
 
 **Q1. Find the company with most employees.**
 
