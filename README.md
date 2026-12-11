@@ -1,16 +1,14 @@
-# CISC 7510X — Database Systems I
+# CISC 7510X - Database Systems I
 
-## Overview
+Brooklyn College | Fall 2026
 
-This repository is organized for the submission of homework assignments for CISC 7510X — Database Systems I, Fall 2026, Brooklyn College.
+This repository is for my homework submissions for Database Systems I.
 
-## Repository Structure
+## Folder Structure
 
-Homework folders are numbered sequentially according to the assigned homework number. For example, `CISC 7510X HW #1` corresponds to Homework 1, `CISC 7510X HW #2` corresponds to Homework 2, and so on.
+The folders are arranged by homework number, from HW #1 to HW #9.
 
 ```text
-CISC7510x_DBSY1/
-├── README.md
 ├── CISC 7510X HW #1/
 ├── CISC 7510X HW #2/
 ├── CISC 7510X HW #3/
@@ -22,17 +20,11 @@ CISC7510x_DBSY1/
 └── CISC 7510X HW #9/
 ```
 
-## Homework Submissions
+## Homework Files
 
-Each homework folder is intended to contain the following materials, as applicable:
+Each homework folder will include:
 
-- **PDF documentation:** The assignment solution, relevant code, instructions for running the program or queries, and the resulting output.
-- **Source and supporting files:** The executable code and any additional files needed to reproduce the results.
+- A PDF with the solution, code, steps to run it, and output.
+- SQL files (`.sql`) for PostgreSQL, Python files (`.py`), and any other files needed for the homework.
 
-- SQL scripts (`.sql`) for PostgreSQL queries and database operations, where applicable.
-- Python scripts (`.py`) and other source files required to execute the assignment.
-- Supporting datasets, configuration files, or output files, where required.
-
-## Execution Instructions
-
-Refer to the PDF in the corresponding homework folder for assignment-specific setup requirements, execution steps, and expected or recorded output.
+The instructions for running each assignment will be included in its PDF.
